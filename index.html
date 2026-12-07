@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediConecta - Plataforma Médica Integral</title>
+  
+  <!-- Fuente legible y moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================================
+       VARIABLES DE COLOR (REGLA 60% - 30% - 10%)
+       ========================================= */
+    :root {
+      /* 60% Dominante: Blancos armónicos */
+      --bg-main: #F8FAFC;
+      --bg-card: #FFFFFF;
+      
+      /* 30% Secundario: Azul Clínico */
+      --blue-primary: #1E40AF;
+      --blue-hover: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      /* 10% Acento: Naranja Cálido */
+      --orange-accent: #EA580C;
+      --orange-hover: #C2410C;
+      --orange-soft: #FFF7ED;
+
+      /* Neutros para tipografía y contraste */
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --border-light: #E2E8F0;
+
+      /* Escala tipográfica dinámica para botones +A / -A */
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.5;
+      transition: font-size 0.2s ease;
+    }
+
+    /* =========================================
+       BARRA DE NAVEGACIÓN SUPERIOR (30% AZUL)
+       ========================================= */
+    header {
+      background-color: var(--blue-primary);
+      color: var(--bg-card);
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: calc(1.3rem * var(--font-scale));
+      background: var(--bg-card);
+      color: var(--blue-primary);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: var(--orange-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--bg-card);
+      font-family: inherit;
+      font-size: calc(0.95rem * var(--font-scale));
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Buscador en cabecera (Bocetos 1 y 2) */
+    .header-search {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 0.35rem 0.75rem;
+      width: 260px;
+    }
+
+    .header-search input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      font-size: calc(0.9rem * var(--font-scale));
+      color: var(--text-dark);
+      margin-left: 0.5rem;
+    }
+
+    .header-search i {
+      color: var(--text-muted);
+      width: 18px;
+    }
+
+    /* Controles de accesibilidad (+a / -a) y Perfil */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .font-controls {
+      display: flex;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 0.2rem;
+      gap: 0.25rem;
+    }
+
+    .font-btn {
+      background: var(--bg-card);
+      color: var(--blue-primary);
+      border: none;
+      font-weight: 800;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.1s;
+    }
+
+    .font-btn:hover {
+      background: var(--orange-accent);
+      color: var(--bg-card);
+    }
+
+    .profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: calc(0.9rem * var(--font-scale));
+    }
+
+    /* =========================================
+       SELECTOR DE SEGMENTO (PARA DEMOSTRACIÓN)
+       ========================================= */
+    .segment-switcher {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .segment-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 2px solid var(--blue-border);
+      background: var(--bg-card);
+      color: var(--blue-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--blue-primary);
+      color: var(--bg-card);
+      border-color: var(--blue-primary);
+    }
+
+    /* =========================================
+       CONTENEDOR PRINCIPAL Y VISTAS
+       ========================================= */
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .screen-view {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .screen-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botones CTA (10% Naranja) */
+    .btn-orange {
+      background-color: var(--orange-accent);
+      color: var(--bg-card);
+      border: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: calc(1.05rem * var(--font-scale));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-orange:hover {
+      background-color: var(--orange-hover);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       PANTALLA 1: ADULTOS MAYORES DE 60 AÑOS
+       ========================================= */
+    .senior-guide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .guide-title {
+      font-size: calc(1.5rem * var(--font-scale));
+      color: var(--blue-primary);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .step-badge {
+      background: var(--orange-soft);
+      color: var(--orange-accent);
+      border: 2px solid var(--orange-accent);
+      padding: 0.4rem 1rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: calc(1.1rem * var(--font-scale));
+    }
+
+    /* Marco simulado de pantalla interactiva según boceto 1 */
+    .senior-frame {
+      background: var(--bg-card);
+      border: 3px solid var(--blue-primary);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .senior-instruction-banner {
+      background: var(--blue-soft);
+      border-left: 6px solid var(--blue-primary);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: calc(1.15rem * var(--font-scale));
+      font-weight: 700;
+      color: var(--blue-primary);
+    }
+
+    .senior-inner-box {
+      border: 2px dashed var(--blue-border);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      background: var(--bg-main);
+    }
+
+    .senior-inner-box h2 {
+      font-size: calc(2rem * var(--font-scale));
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+
+    .senior-inner-box p {
+      font-size: calc(1.15rem * var(--font-scale));
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .cta-pointer-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .click-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--orange-accent);
+      font-weight: 800;
+      font-size: calc(1rem * var(--font-scale));
+      margin-top: 0.75rem;
+      justify-content: center;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .senior-step-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      border: 2px solid var(--blue-primary);
+      color: var(--blue-primary);
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: calc(0.95rem * var(--font-scale));
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* =========================================
+       PANTALLA 2: ADULTOS 18 - 60 AÑOS
+       ========================================= */
+    .adult-welcome {
+      background: var(--bg-card);
+      padding: 1.75rem 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .adult-welcome h1 {
+      font-size: calc(1.85rem * var(--font-scale));
+      color: var(--blue-primary);
+      font-weight: 800;
+    }
+
+    .specialty-filter {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .specialty-filter label {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .specialty-filter select {
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      border: 2px solid var(--blue-border);
+      font-family: inherit;
+      font-size: calc(0.95rem * var(--font-scale));
+      font-weight: 600;
+      color: var(--text-dark);
+      background: var(--bg-main);
+      cursor: pointer;
+    }
+
+    .adult-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.75rem;
+    }
+
+    .centers-panel {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .centers-panel h3 {
+      color: var(--blue-primary);
+      font-size: calc(1.15rem * var(--font-scale));
+      border-bottom: 2px solid var(--blue-soft);
+      padding-bottom: 0.6rem;
+    }
+
+    .center-card {
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .center-card:hover, .center-card.selected {
+      border-color: var(--blue-primary);
+      background: var(--blue-soft);
+    }
+
+    .center-card h4 {
+      font-size: calc(1.05rem * var(--font-scale));
+      color: var(--text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .center-meta {
+      font-size: calc(0.85rem * var(--font-scale));
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .badge-slots {
+      background: var(--orange-soft);
+      color: var(--orange-accent);
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    /* Mapa Estilizado */
+    .map-container {
+      background: #E2E8F0;
+      border-radius: 16px;
+      border: 2px solid var(--blue-border);
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.6) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255,255,255,0.6) 2px, transparent 2px);
+      background-size: 60px 60px;
+    }
+
+    .map-road-1 {
+      position: absolute;
+      top: 35%;
+      left: -10%;
+      width: 120%;
+      height: 18px;
+      background: #FFFFFF;
+      transform: rotate(-8deg);
+    }
+
+    .map-road-2 {
+      position: absolute;
+      top: -10%;
+      left: 55%;
+      width: 22px;
+      height: 120%;
+      background: #FFFFFF;
+      transform: rotate(15deg);
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .map-pin:hover {
+      transform: translate(-50%, -105%) scale(1.08);
+    }
+
+    .pin-label {
+      background: var(--bg-card);
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .pin-user .pin-label {
+      background: var(--blue-primary);
+      color: var(--bg-card);
+    }
+
+    /* =========================================
+       PANTALLA 3: ADMINISTRADORES / PERSONAL MÉDICO
+       ========================================= */
+    .admin-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .admin-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--bg-main);
+    }
+
+    .admin-stats {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .admin-stats h2 {
+      font-size: calc(1.3rem * var(--font-scale));
+      color: var(--blue-primary);
+    }
+
+    .count-pill {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+      font-weight: 800;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: calc(1rem * var(--font-scale));
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background-color: var(--blue-primary);
+      color: var(--bg-card);
+    }
+
+    th {
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--font-scale));
+    }
+
+    th:first-child { border-top-left-radius: 10px; }
+    th:last-child { border-top-right-radius: 10px; }
+
+    .sort-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: var(--bg-card);
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-left: 0.5rem;
+      font-weight: 600;
+    }
+
+    .sort-btn:hover {
+      background: var(--orange-accent);
+    }
+
+    td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: calc(0.95rem * var(--font-scale));
+    }
+
+    tbody tr:hover {
+      background-color: var(--blue-soft);
+    }
+
+    .status-chip {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-confirmed {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .status-pending {
+      background: var(--orange-soft);
+      color: var(--orange-accent);
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+       ========================================= */
+    @media (max-width: 900px) {
+      .adult-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-search {
+        width: 100%;
+        order: 3;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA COMÚN A LOS 3 BOCETOS (30% AZUL) -->
+  <header>
+    <div class="nav-left">
+      <a href="#" class="logo">
+        <i data-lucide="heart-pulse"></i>
+        <span>MediConecta</span>
+      </a>
+      <nav class="nav-links">
+        <button class="nav-btn" onclick="alert('Volviendo a la pantalla de Inicio')">
+          <i data-lucide="home" size="18"></i> Inicio
+        </button>
+        <button class="nav-btn" onclick="alert('Centro de Ayuda y Soporte 24/7')">
+          <i data-lucide="help-circle" size="18"></i> Ayuda
+        </button>
+      </nav>
+    </div>
+
+    <!-- Buscador (Presente en bocetos 1 y 2) -->
+    <div class="header-search" id="globalSearchBox">
+      <i data-lucide="search"></i>
+      <input type="text" placeholder="Buscar centro o servicio..." />
+    </div>
+
+    <div class="nav-right">
+      <!-- Controles de tamaño de letra (+a / -a) presentes en los 3 bocetos -->
+      <div class="font-controls" title="Ajustar tamaño de texto">
+        <button class="font-btn" onclick="changeFontSize(0.1)">+A</button>
+        <button class="font-btn" onclick="changeFontSize(-0.1)">-A</button>
+      </div>
+
+      <!-- Perfil / Icono de usuario -->
+      <div class="profile-badge">
+        <i data-lucide="user-circle" size="20"></i>
+        <span id="profileRoleText">Perfil</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SELECTOR INTERACTIVO PARA VISUALIZAR CADA BOCETO -->
+  <div class="segment-switcher">
+    <span class="segment-label">Seleccionar Vista por Segmento:</span>
+    <button class="tab-btn active" onclick="switchScreen('senior', this)">
+      <i data-lucide="accessibility" size="16"></i> 1. Adultos Mayores (+60)
+    </button>
+    <button class="tab-btn" onclick="switchScreen('adult', this)">
+      <i data-lucide="map-pin" size="16"></i> 2. Adultos (18 - 60)
+    </button>
+    <button class="tab-btn" onclick="switchScreen('admin', this)">
+      <i data-lucide="clipboard-list" size="16"></i> 3. Administradores
+    </button>
+  </div>
+
+  <main>
+    <!-- =====================================================
+         PANTALLA 1: ADULTOS MAYORES DE 60 (GUÍA PASO A PASO)
+         ===================================================== -->
+    <section id="screen-senior" class="screen-view active">
+      <div class="senior-guide-header">
+        <div class="guide-title">
+          <i data-lucide="book-open-check"></i>
+          <span>Guía: Realizar una cita</span>
+        </div>
+        <div class="step-badge" id="stepCounter">Paso 1 / 3</div>
+      </div>
+
+      <div class="senior-frame">
+        <div class="senior-instruction-banner" id="seniorInstruction">
+          1. En la pantalla de Inicio: Presione el botón naranja "Realizar cita" para comenzar.
+        </div>
+
+        <div class="senior-inner-box" id="seniorInteractiveBox">
+          <h2>¡Bienvenido!</h2>
+          <p>Estamos aquí para ayudarle a reservar su consulta médica de forma rápida, clara y sencilla.</p>
+          
+          <div class="cta-pointer-wrapper">
+            <button class="btn-orange" style="font-size: calc(1.25rem * var(--font-scale)); padding: 1.1rem 2.4rem;" onclick="nextSeniorStep()">
+              <i data-lucide="calendar-plus"></i> Realizar cita
+            </button>
+            <div class="click-hint">
+              <i data-lucide="mouse-pointer-click"></i> Click aquí
+            </div>
+          </div>
+        </div>
+
+        <div class="senior-step-controls">
+          <button class="btn-outline" id="prevStepBtn" onclick="prevSeniorStep()" disabled>
+            ← Paso anterior
+          </button>
+          <button class="btn-outline" id="nextStepBtn" onclick="nextSeniorStep()">
+            Siguiente paso →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PANTALLA 2: ADULTOS 18 - 60 (ESPECIALIDAD Y MAPA)
+         ===================================================== -->
+    <section id="screen-adult" class="screen-view">
+      <div class="adult-welcome">
+        <div>
+          <h1>¡Bienvenido!</h1>
+          <p style="color: var(--text-muted);">Encuentra centros médicos cercanos con disponibilidad inmediata.</p>
+        </div>
+
+        <div class="specialty-filter">
+          <label for="specialtySelect"><i data-lucide="stethoscope" size="18" style="vertical-align: middle;"></i> Especialidad:</label>
+          <select id="specialtySelect" onchange="filterCenters()">
+            <option value="Todas">Todas las especialidades</option>
+            <option value="Medicina General">Medicina General</option>
+            <option value="Cardiología">Cardiología</option>
+            <option value="Dermatología">Dermatología</option>
+            <option value="Pediatría">Pediatría</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="adult-grid">
+        <!-- Lista izquierda: Centros con cita disponible -->
+        <div class="centers-panel">
+          <h3><i data-lucide="building-2" size="18" style="vertical-align: middle;"></i> Centros con cita disponible:</h3>
+          
+          <div class="center-card selected" data-spec="Medicina General" onclick="selectCenter(this, 'Centro Médico San Borja')">
+            <h4>Centro 1: Clínica San Borja</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Av. Guardia Civil 337 • A 1.2 km</p>
+            <div class="center-meta">
+              <span class="badge-slots">5 citas hoy</span>
+              <button class="btn-orange" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;" onclick="event.stopPropagation(); alert('Cita reservada en Centro 1')">Agendar</button>
+            </div>
+          </div>
+
+          <div class="center-card" data-spec="Cardiología" onclick="selectCenter(this, 'Policlínico Miraflores')">
+            <h4>Centro 2: Policlínico Miraflores</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Av. José Pardo 610 • A 2.4 km</p>
+            <div class="center-meta">
+              <span class="badge-slots">3 citas hoy</span>
+              <button class="btn-orange" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;" onclick="event.stopPropagation(); alert('Cita reservada en Centro 2')">Agendar</button>
+            </div>
+          </div>
+
+          <div class="center-card" data-spec="Dermatología" onclick="selectCenter(this, 'Centro Salud Magdalena')">
+            <h4>Centro 3: Salud Magdalena</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Jr. Bolognesi 450 • A 3.1 km</p>
+            <div class="center-meta">
+              <span class="badge-slots">8 citas hoy</span>
+              <button class="btn-orange" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;" onclick="event.stopPropagation(); alert('Cita reservada en Centro 3')">Agendar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa derecho con ubicación y pines -->
+        <div class="map-container">
+          <div class="map-road-1"></div>
+          <div class="map-road-2"></div>
+
+          <!-- Pin: Tu ubicación -->
+          <div class="map-pin pin-user" style="top: 52%; left: 48%;">
+            <span class="pin-label">Tu ubicación</span>
+            <i data-lucide="navigation" size="34" fill="#1E40AF" color="#FFFFFF"></i>
+          </div>
+
+          <!-- Pin: Centro 1 -->
+          <div class="map-pin" style="top: 32%; left: 74%;" onclick="alert('Centro 1: Clínica San Borja - 5 turnos disponibles')">
+            <span class="pin-label">Centro 1</span>
+            <i data-lucide="map-pin" size="34" fill="#EA580C" color="#FFFFFF"></i>
+          </div>
+
+          <!-- Pin: Centro 2 -->
+          <div class="map-pin" style="top: 72%; left: 64%;" onclick="alert('Centro 2: Policlínico Miraflores - 3 turnos disponibles')">
+            <span class="pin-label">Centro 2</span>
+            <i data-lucide="map-pin" size="34" fill="#EA580C" color="#FFFFFF"></i>
+          </div>
+
+          <!-- Pin: Centro 3 -->
+          <div class="map-pin" style="top: 66%; left: 25%;" onclick="alert('Centro 3: Salud Magdalena - 8 turnos disponibles')">
+            <span class="pin-label">Centro 3</span>
+            <i data-lucide="map-pin" size="34" fill="#EA580C" color="#FFFFFF"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PANTALLA 3: ADMINISTRADORES / PERSONAL MÉDICO
+         ===================================================== -->
+    <section id="screen-admin" class="screen-view">
+      <div class="admin-card">
+        <div class="admin-top-bar">
+          <div class="admin-stats">
+            <h2>Cantidad de citas de especialidad para hoy:</h2>
+            <select id="adminSpecSelect" onchange="updateAdminTable()" style="padding: 0.45rem 0.9rem; border-radius: 8px; border: 2px solid var(--blue-border); font-weight: 700; color: var(--blue-primary);">
+              <option value="Cardiología">Cardiología</option>
+              <option value="Medicina General">Medicina General</option>
+              <option value="Pediatría">Pediatría</option>
+            </select>
+            <span class="count-pill" id="appointmentCount">5 citas</span>
+          </div>
+
+          <!-- Botón naranja: Exportar archivo -->
+          <button class="btn-orange" onclick="exportCSV()">
+            <i data-lucide="download"></i> Exportar archivo
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="appointmentsTable">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>
+                  Hora
+                  <button class="sort-btn" onclick="sortTableByTime()" title="Ordenar por hora">
+                    <i data-lucide="arrow-up-down" size="15"></i>
+                  </button>
+                </th>
+                <th>Especialidad</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody">
+              <!-- Se llena dinámicamente con JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Inicializar iconos Lucide
+    lucide.createIcons();
+
+    // 1. Control de tamaño de fuente (+A / -A)
+    let currentScale = 1;
+    function changeFontSize(delta) {
+      currentScale = Math.min(1.3, Math.max(0.85, currentScale + delta));
+      document.documentElement.style.setProperty('--font-scale', currentScale);
+    }
+
+    // 2. Cambio entre las 3 pantallas diseñadas
+    function switchScreen(screenId, btnElement) {
+      document.querySelectorAll('.screen-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById('screen-' + screenId).classList.add('active');
+      btnElement.classList.add('active');
+
+      const roleText = document.getElementById('profileRoleText');
+      const searchBox = document.getElementById('globalSearchBox');
+
+      if (screenId === 'senior') {
+        roleText.textContent = 'Paciente (+60)';
+        searchBox.style.display = 'flex';
+      } else if (screenId === 'adult') {
+        roleText.textContent = 'Paciente';
+        searchBox.style.display = 'flex';
+      } else {
+        roleText.textContent = 'Administrador';
+        searchBox.style.display = 'none';
+      }
+    }
+
+    // 3. Lógica interactiva de la Guía 1/3 (Adultos Mayores)
+    let seniorStep = 1;
+    const seniorStepsData = [
+      {
+        instruction: '1. En la pantalla de Inicio: Presione el botón naranja "Realizar cita" para comenzar.',
+        html: `
+          <h2>¡Bienvenido!</h2>
+          <p>Estamos aquí para ayudarle a reservar su consulta médica de forma rápida, clara y sencilla.</p>
+          <div class="cta-pointer-wrapper">
+            <button class="btn-orange" style="font-size: calc(1.25rem * var(--font-scale)); padding: 1.1rem 2.4rem;" onclick="nextSeniorStep()">
+              <i data-lucide="calendar-plus"></i> Realizar cita
+            </button>
+            <div class="click-hint"><i data-lucide="mouse-pointer-click"></i> Click aquí</div>
+          </div>
+        `
+      },
+      {
+        instruction: '2. Elija el médico o especialidad que necesita tocando uno de los botones grandes.',
+        html: `
+          <h2>¿Qué atención necesita hoy?</h2>
+          <p>Toque una opción para continuar con su reserva:</p>
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <button class="btn-orange" onclick="nextSeniorStep()"><i data-lucide="stethoscope"></i> Medicina General</button>
+            <button class="btn-orange" onclick="nextSeniorStep()"><i data-lucide="heart"></i> Cardiología</button>
+          </div>
+        `
+      },
+      {
+        instruction: '3. ¡Listo! Confirme el horario sugerido para finalizar su cita médica.',
+        html: `
+          <h2>¡Turno Disponible Mañana a las 09:30 AM!</h2>
+          <p>Centro Médico San Borja • Consultorio 102 (Primer piso, sin escaleras).</p>
+          <button class="btn-orange" onclick="alert('¡Cita confirmada con éxito! Le enviaremos un recordatorio.')">
+            <i data-lucide="check-circle"></i> Confirmar mi cita
+          </button>
+        `
+      }
+    ];
+
+    function renderSeniorStep() {
+      const data = seniorStepsData[seniorStep - 1];
+      document.getElementById('stepCounter').textContent = `Paso ${seniorStep} / 3`;
+      document.getElementById('seniorInstruction').textContent = data.instruction;
+      document.getElementById('seniorInteractiveBox').innerHTML = data.html;
+      document.getElementById('prevStepBtn').disabled = seniorStep === 1;
+      document.getElementById('nextStepBtn').disabled = seniorStep === 3;
+      lucide.createIcons();
+    }
+
+    function nextSeniorStep() {
+      if (seniorStep < 3) {
+        seniorStep++;
+        renderSeniorStep();
+      }
+    }
+
+    function prevSeniorStep() {
+      if (seniorStep > 1) {
+        seniorStep--;
+        renderSeniorStep();
+      }
+    }
+
+    // 4. Lógica de selección de centros (Adultos 18-60)
+    function selectCenter(cardEl, name) {
+      document.querySelectorAll('.center-card').forEach(c => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+    }
+
+    function filterCenters() {
+      const selected = document.getElementById('specialtySelect').value;
+      document.querySelectorAll('.center-card').forEach(card => {
+        if (selected === 'Todas' || card.dataset.spec === selected) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 5. Lógica de Tabla y Exportación (Administradores)
+    let appointmentsData = [
+      { paciente: 'María Elena Quispe', hora: '08:30', especialidad: 'Cardiología', estado: 'Confirmada' },
+      { paciente: 'Carlos Alberto Mendoza', hora: '09:15', especialidad: 'Cardiología', estado: 'Confirmada' },
+      { paciente: 'Rosaura Vargas Llosa', hora: '10:00', especialidad: 'Cardiología', estado: 'Pendiente' },
+      { paciente: 'Jorge Luis Chávez', hora: '11:30', especialidad: 'Cardiología', estado: 'Confirmada' },
+      { paciente: 'Ana Lucía Paredes', hora: '12:15', especialidad: 'Cardiología', estado: 'Pendiente' }
+    ];
+
+    let sortAsc = true;
+
+    function updateAdminTable() {
+      const spec = document.getElementById('adminSpecSelect').value;
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '';
+
+      appointmentsData.forEach(item => {
+        const badgeClass = item.estado === 'Confirmada' ? 'status-confirmed' : 'status-pending';
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${item.paciente}</strong></td>
+            <td>${item.hora} AM</td>
+            <td>${spec}</td>
+            <td><span class="status-chip ${badgeClass}">${item.estado}</span></td>
+          </tr>
+        `;
+      });
+      document.getElementById('appointmentCount').textContent = `${appointmentsData.length} citas`;
+    }
+
+    function sortTableByTime() {
+      appointmentsData.sort((a, b) => {
+        return sortAsc ? a.hora.localeCompare(b.hora) : b.hora.localeCompare(a.hora);
+      });
+      sortAsc = !sortAsc;
+      updateAdminTable();
+    }
+
+    function exportCSV() {
+      const spec = document.getElementById('adminSpecSelect').value;
+      let csv = 'Paciente,Hora,Especialidad,Estado\n';
+      appointmentsData.forEach(row => {
+        csv += `"${row.paciente}","${row.hora}","${spec}","${row.estado}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Citas_${spec}_Hoy.csv`;
+      link.click();
+    }
+
+    // Cargar tabla inicial
+    updateAdminTable();
+  </script>
+</body>
+</html>
